@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Nav from "./Nav";
 import FilterBar from "./FilterBar";
+import HogForm from "./HogForm";
 import HogList from "./HogList";
 
 import hogs from "../porkers_data";
@@ -13,6 +14,10 @@ function App() {
 
 	function handleHideHog(hogName) {
 		setHiddenHogs([...hiddenHogs, hogName]);
+	}
+
+	function handleAddHog(newHog) {
+		setHogList([...hogList, newHog]);
 	}
 
 	const visibleHogs = hogList.filter((hog) => {
@@ -44,6 +49,7 @@ function App() {
 				sortBy={sortBy}
 				onSortChange={setSortBy}
 			/>
+			<HogForm onAddHog={handleAddHog} />
 			<HogList hogs={sortedHogs} onHideHog={handleHideHog} />
 		</div>
 	);
